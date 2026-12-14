@@ -20,7 +20,7 @@ function updateReview(){let sum=0,bad=0;for(const row of items){let q=number(row
 function renderItems(){const root=$('items');root.replaceChildren();items.forEach((item,i)=>{let box=document.createElement('div');box.className='item';for(const [key,label] of [['description','Produto'],['qty','Quantidade'],['unit','Preço unitário'],['total','Total do item']]){let l=document.createElement('label');l.textContent=label;let inp=document.createElement('input');inp.value=item[key];if(key!=='description')inp.inputMode='decimal';inp.oninput=()=>{item[key]=inp.value;reviewChanged()};l.append(inp);box.append(l)}let del=document.createElement('button');del.className='danger';del.textContent='Remover';del.onclick=()=>{items.splice(i,1);renderItems();reviewChanged()};box.append(del);root.append(box)});updateReview()}
 function parse(text){
  const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
- const moneyRe=/(?:R\s*[$S]\s*)?(-?\d{1,3}(?:[. ]\d{3})+,\s*\d{2}|-?\d+,\s*\d{2}|-?\d+\.\d{2})(?!\d)/gi;
+ const moneyRe=/(?:R\s*[$S]\s*)?(-?\d{1,3}(?:\.\d{3})+,\s*\d{2}|-?\d+,\s*\d{2}|-?\d+\.\d{2})(?!\d)/gi;
  const money=x=>{let v=x.replace(/\s/g,'').replace(/R[$S]/gi,'');return v.includes(',')?Number(v.replace(/\./g,'').replace(',','.')):Number(v)};
  const fmt=x=>x.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
  const lines=text.split(/\r?\n/).map(x=>x.trim().replace(/[|│]/g,' ').replace(/\s+/g,' ')).filter(Boolean);
